@@ -1,0 +1,43 @@
+# ==========================================
+# STAGE 1: BUILDER
+# Build TanStack Start for a Node.js runtime
+# ==========================================
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+# IMPORTANT:
+# Lovable defaults Nitro to Cloudflare.
+# For our Docker container we need a Node server build.
+ENV NITRO_PRESET=node_server
+
+RUN npm run build
+
+RUN npm prune --production
+
+
+# ==========================================
+# STAGE 2: RUNNER
+# Only contain what we need in production
+# ==========================================
+FROM node:22-alpine AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=8080
+
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/.output ./.output
+
+USER node
+
+EXPOSE 8080
+
+CMD ["node", ".output/server/index.mjs"]
