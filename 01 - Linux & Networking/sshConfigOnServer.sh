@@ -120,4 +120,13 @@ sudo ufw default allow outgoing
 sudo ufw --force enable
 ## Verify the firwall rules
 
-sudo ufw status verbose
+
+## Check from Mac 
+nc -zv 172.16.71.131 22 ## if port 22 is open to accept traffic
+
+## from firewall rule
+
+sudo ufw delete allow 22/tcp
+
+## from macbook IP ssh 
+sudo ufw allow from 172.16.71.1 to any port 22 proto tcp
