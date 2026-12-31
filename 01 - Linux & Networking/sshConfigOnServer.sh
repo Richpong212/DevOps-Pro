@@ -136,3 +136,8 @@ sudo ufw delete allow from 172.16.71.1 to any port 22 proto tcp
 
 ### Disable firwall 
 sudo ufw disable
+
+## Verify rules
+
+sudo ufw status numbered
+sudo ufw show added
