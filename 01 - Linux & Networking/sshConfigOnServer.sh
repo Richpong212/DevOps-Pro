@@ -130,3 +130,9 @@ sudo ufw delete allow 22/tcp
 
 ## from macbook IP ssh 
 sudo ufw allow from 172.16.71.1 to any port 22 proto tcp
+
+## Delete firewall rule
+sudo ufw delete allow from 172.16.71.1 to any port 22 proto tcp
+
+### Disable firwall 
+sudo ufw disable
